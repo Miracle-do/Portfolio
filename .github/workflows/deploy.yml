@@ -24,6 +24,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Captures d'écran des projets (réutilise les précédentes si un site est injoignable)
+      - uses: actions/cache@v4
+        with:
+          path: public/projects
+          key: shots-${{ github.run_id }}
+          restore-keys: shots-
+      - run: npx playwright install --with-deps chromium
+        continue-on-error: true
+      - run: npm run shots
+        continue-on-error: true
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

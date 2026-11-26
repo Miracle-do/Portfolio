@@ -30,7 +30,7 @@ export default function ProjectCard({ project, onOpen }) {
         onClick={() => onOpen(project)}
         onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onOpen(project))}
       >
-        <Poster project={project} />
+        <Poster project={project} withShot />
         {armed && (
           <div className="card__live">
             <LiveFrame url={project.live} title={`Aperçu ${project.title}`} device={device} height={210} interactive={false} />
