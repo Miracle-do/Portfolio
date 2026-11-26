@@ -4,6 +4,7 @@ import { Check } from 'lucide-react'
 import LiveFrame from './LiveFrame'
 import FrameToolbar from './FrameToolbar'
 import Icon from './Icon'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { projects } from '../data/projects'
 
 const items = projects.filter((p) => p.spotlight && p.live)
@@ -15,6 +16,9 @@ export default function Showcase() {
   const [device, setDevice] = useState(items[0].device || 'desktop')
   const [reload, setReload] = useState(0)
   const p = items.find((i) => i.id === id)
+  const narrow = useMediaQuery('(max-width: 639px)')
+  const shown = narrow ? 'mobile' : device // sur téléphone, seul le format mobile est lisible
+  const height = narrow ? 480 : 520
 
   const pick = (item) => {
     setId(item.id)
@@ -45,11 +49,11 @@ export default function Showcase() {
 
       <div className="showcase__stage">
         <div className="browser">
-          <FrameToolbar url={p.live} device={device} onDevice={setDevice} onReload={() => setReload((n) => n + 1)} />
+          <FrameToolbar url={p.live} device={shown} onDevice={setDevice} onReload={() => setReload((n) => n + 1)} />
           {near ? (
-            <LiveFrame url={p.live} title={`Démo ${p.title}`} device={device} height={520} reloadKey={reload} />
+            <LiveFrame url={p.live} title={`Démo ${p.title}`} device={shown} height={height} reloadKey={reload} />
           ) : (
-            <div style={{ height: 520 }} />
+            <div style={{ height }} />
           )}
         </div>
         <ul className="showcase__points">

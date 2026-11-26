@@ -5,20 +5,25 @@ import LiveFrame from './LiveFrame'
 import FrameToolbar from './FrameToolbar'
 import Poster from './Poster'
 import Icon from './Icon'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { CATEGORY_LABEL } from '../data/projects'
 
 function Demo({ project }) {
   const [device, setDevice] = useState(project.device || 'desktop')
   const [reload, setReload] = useState(0)
+  const narrow = useMediaQuery('(max-width: 639px)')
+  const short = useMediaQuery('(max-height: 700px)')
+  const shown = narrow ? 'mobile' : device
+  const height = narrow ? 440 : short ? 380 : 500
   return (
     <>
       <div className="browser">
-        <FrameToolbar url={project.live} device={device} onDevice={setDevice} onReload={() => setReload((n) => n + 1)} />
+        <FrameToolbar url={project.live} device={shown} onDevice={setDevice} onReload={() => setReload((n) => n + 1)} />
         <LiveFrame
           url={project.live}
           title={`Démo ${project.title}`}
-          device={device}
-          height={window.innerWidth < 720 ? 380 : 500}
+          device={shown}
+          height={height}
           reloadKey={reload}
         />
       </div>

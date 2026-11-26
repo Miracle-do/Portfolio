@@ -253,7 +253,9 @@ export default function AiGlassField() {
       return // pas de WebGL : le dégradé CSS du hero reste en place
     }
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6))
+    const small = window.innerWidth < 760
+    const modest = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.25 : 1.6))
     renderer.outputColorSpace = THREE.LinearSRGBColorSpace
     renderer.setClearColor(0x000000, 0)
     host.appendChild(renderer.domElement)
@@ -265,8 +267,7 @@ export default function AiGlassField() {
     const atlas = buildAtlas()
 
     // ---- instances ----
-    const small = window.innerWidth < 760
-    const N = small ? 120 : 260
+    const N = small ? (modest ? 70 : 100) : modest ? 160 : 260
     const base = new THREE.PlaneGeometry(1, 1, 10, 10)
     const geo = new THREE.InstancedBufferGeometry()
     geo.index = base.index
