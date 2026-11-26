@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 
 const links = [
   { href: '#about', label: 'Profil' },
@@ -32,7 +32,7 @@ export default function Navbar() {
             </a>
           ))}
           <a href="#contact" className="btn btn--gold btn--sm" onClick={() => setOpen(false)}>
-            Contact ↗
+            Contact <ArrowUpRight size={15} />
           </a>
         </nav>
         <button className="nav__toggle" onClick={() => setOpen(!open)} aria-label="Menu">

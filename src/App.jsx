@@ -20,7 +20,7 @@ export default function App() {
       </main>
       <footer className="footer">
         <div className="container">
-          Conçu & développé par <strong>Miracle LOHOUNME</strong> — Cotonou, Bénin 🇧🇯 · © {new Date().getFullYear()}
+          Conçu & développé par <strong>Miracle LOHOUNME</strong> — Cotonou, Bénin · © {new Date().getFullYear()}
         </div>
       </footer>
     </>
