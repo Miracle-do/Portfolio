@@ -1,75 +1,49 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import {
-  Armchair, Building2, Code, ExternalLink, FileUser, GraduationCap, Heart, Hotel, Network,
-  Orbit, School, ShieldCheck, Shirt, ShoppingCart, Sparkles, Sprout, Store,
-} from 'lucide-react'
 import Reveal from './Reveal'
+import Showcase from './Showcase'
+import ProjectCard from './ProjectCard'
+import ProjectModal from './ProjectModal'
 import { CATEGORIES, projects } from '../data/projects'
-
-const ICONS = {
-  Armchair, Building2, Code, FileUser, GraduationCap, Heart, Hotel, Network, Orbit, School,
-  ShieldCheck, Shirt, ShoppingCart, Sparkles, Sprout, Store,
-}
-
-function Card({ p }) {
-  const Icon = ICONS[p.icon] || Code
-  return (
-    <motion.article
-      layout
-      className={`card ${p.featured ? 'card--featured' : ''}`}
-      initial={{ opacity: 0, scale: 0.96 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.3 }}
-    >
-      <div className="card__top">
-        <span className="card__icon" aria-hidden="true"><Icon size={22} strokeWidth={1.75} /></span>
-        <span className={`status status--${p.status === 'En cours' ? 'wip' : p.status === 'En ligne' ? 'live' : 'src'}`}>
-          {p.status}
-        </span>
-      </div>
-      <h3>{p.title}</h3>
-      <p className="card__tagline">{p.tagline}</p>
-      <p className="card__desc">{p.description}</p>
-      <ul className="tags">
-        {p.stack.map((s) => (
-          <li key={s}>{s}</li>
-        ))}
-      </ul>
-      {p.live && (
-        <div className="card__links">
-          <a href={p.live} target="_blank" rel="noreferrer">
-            <ExternalLink size={15} /> Voir le site
-          </a>
-        </div>
-      )}
-    </motion.article>
-  )
-}
 
 export default function Projects() {
   const [cat, setCat] = useState('all')
-  const list = useMemo(
-    () => (cat === 'all' ? projects : projects.filter((p) => p.category === cat)),
-    [cat],
-  )
+  const [openId, setOpenId] = useState(null)
+
+  const list = useMemo(() => (cat === 'all' ? projects : projects.filter((p) => p.category === cat)), [cat])
   const counts = useMemo(() => {
     const c = { all: projects.length }
     projects.forEach((p) => (c[p.category] = (c[p.category] || 0) + 1))
     return c
   }, [])
 
+  const index = list.findIndex((p) => p.id === openId)
+  const current = index >= 0 ? list[index] : null
+  const close = useCallback(() => setOpenId(null), [])
+  const prev = useCallback(() => setOpenId(list[(index - 1 + list.length) % list.length].id), [list, index])
+  const next = useCallback(() => setOpenId(list[(index + 1) % list.length].id), [list, index])
+
   return (
     <section id="projects" className="section">
       <div className="container">
         <Reveal>
           <p className="eyebrow">Réalisations</p>
-          <h2>
-            Ce que j’ai <em>forgé</em>
-          </h2>
+          <h2>Des projets que vous pouvez <span className="grad">essayer en direct</span></h2>
+          <p className="lead">
+            Chaque démo ci-dessous est le vrai site, affiché ici même. Change de format (ordinateur, tablette, mobile) et navigue comme sur le site d’origine.
+          </p>
         </Reveal>
-        <div className="filters" role="tablist">
+
+        <Reveal delay={0.05}>
+          <Showcase />
+        </Reveal>
+
+        <Reveal className="subhead">
+          <h3>Tous les projets</h3>
+          <p>Survole une carte pour un aperçu en direct, clique pour ouvrir la démo complète.</p>
+        </Reveal>
+
+        <div className="filters" role="tablist" aria-label="Filtrer par catégorie">
           {CATEGORIES.map((c) => (
             <button
               key={c.id}
@@ -82,14 +56,17 @@ export default function Projects() {
             </button>
           ))}
         </div>
+
         <motion.div layout className="grid">
           <AnimatePresence mode="popLayout">
             {list.map((p) => (
-              <Card key={p.id} p={p} />
+              <ProjectCard key={p.id} project={p} onOpen={(proj) => setOpenId(proj.id)} />
             ))}
           </AnimatePresence>
         </motion.div>
       </div>
+
+      <ProjectModal project={current} onClose={close} onPrev={prev} onNext={next} />
     </section>
   )
 }

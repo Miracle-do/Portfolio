@@ -1,10 +1,12 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import About from './components/About'
-import Skills from './components/Skills'
+import Services from './components/Services'
 import Projects from './components/Projects'
-import Vision from './components/Vision'
+import About from './components/About'
+import Process from './components/Process'
 import Contact from './components/Contact'
+
+const YEAR = new Date().getFullYear()
 
 export default function App() {
   return (
@@ -12,15 +14,16 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Skills />
+        <Services />
         <Projects />
-        <Vision />
+        <About />
+        <Process />
         <Contact />
       </main>
       <footer className="footer">
-        <div className="container">
-          Conçu & développé par <strong>Miracle LOHOUNME</strong> — Cotonou, Bénin · © {new Date().getFullYear()}
+        <div className="container footer__inner">
+          <span>© {YEAR} Miracle LOHOUNME · Cotonou, Bénin</span>
+          <a href="#top">Retour en haut</a>
         </div>
       </footer>
     </>
