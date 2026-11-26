@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, MapPin } from 'lucide-react'
 import { projects } from '../data/projects'
+
+// chargé à part : Three.js n'alourdit pas le premier affichage
+const AiGlassField = lazy(() => import('./AiGlassField'))
 
 const roles = ['Développeur full-stack', 'Fondateur de MIRACLE DIGITALE', 'Créateur de plateformes SaaS', 'Fondateur de DevFusion Squad']
 
@@ -20,6 +23,16 @@ const code = [
 
 export default function Hero() {
   const [i, setI] = useState(0)
+  const [field, setField] = useState(false)
+  useEffect(() => {
+    const run = () => setField(true)
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(run, { timeout: 1200 })
+      return () => window.cancelIdleCallback(id)
+    }
+    const id = setTimeout(run, 300)
+    return () => clearTimeout(id)
+  }, [])
   useEffect(() => {
     const t = setInterval(() => setI((n) => (n + 1) % roles.length), 2600)
     return () => clearInterval(t)
@@ -32,6 +45,12 @@ export default function Hero() {
         <span className="orb orb--a" />
         <span className="orb orb--b" />
         <span className="hero__grid" />
+        {field && (
+          <Suspense fallback={null}>
+            <AiGlassField />
+          </Suspense>
+        )}
+        <span className="hero__veil" />
       </div>
       <div className="container hero__inner">
         <div className="hero__copy">

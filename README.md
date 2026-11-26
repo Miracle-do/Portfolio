@@ -28,3 +28,7 @@ Un site qui interdit l'affichage en iframe (en-tête `X-Frame-Options`) reste ac
 
 Le workflow `.github/workflows/deploy.yml` publie sur GitHub Pages à chaque push sur `main`
 (**Settings → Pages → Source : GitHub Actions**).
+
+## Fond animé du hero
+
+`src/components/AiGlassField.jsx` : environ 260 tuiles de verre liquide en 3D (Three.js, une seule draw call) qui affichent des logos d'IA et se retournent en continu. Les logos sont dans `src/assets/ai/` (jeu d'icônes `@lobehub/icons-static-svg`, licence MIT). Les marques appartiennent à leurs propriétaires respectifs. Pour changer la sélection, ajoute ou retire des fichiers SVG dans ce dossier (64 maximum).
