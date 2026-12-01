@@ -4,18 +4,20 @@ import Reveal from './Reveal'
 import Showcase from './Showcase'
 import ProjectCard from './ProjectCard'
 import ProjectModal from './ProjectModal'
-import { CATEGORIES, projects } from '../data/projects'
+import { CATEGORY_IDS } from '../data/projects'
+import { useLang } from '../i18n'
 
 export default function Projects() {
+  const { t, projects } = useLang()
   const [cat, setCat] = useState('all')
   const [openId, setOpenId] = useState(null)
 
-  const list = useMemo(() => (cat === 'all' ? projects : projects.filter((p) => p.category === cat)), [cat])
+  const list = useMemo(() => (cat === 'all' ? projects : projects.filter((p) => p.category === cat)), [cat, projects])
   const counts = useMemo(() => {
     const c = { all: projects.length }
     projects.forEach((p) => (c[p.category] = (c[p.category] || 0) + 1))
     return c
-  }, [])
+  }, [projects])
 
   const index = list.findIndex((p) => p.id === openId)
   const current = index >= 0 ? list[index] : null
@@ -27,10 +29,10 @@ export default function Projects() {
     <section id="projects" className="section">
       <div className="container">
         <Reveal>
-          <p className="eyebrow">Réalisations</p>
-          <h2>Des projets que vous pouvez <span className="grad">essayer en direct</span></h2>
+          <p className="eyebrow">{t('projects.eyebrow')}</p>
+          <h2>{t('projects.title')} <span className="grad">{t('projects.titleGrad')}</span></h2>
           <p className="lead">
-            Chaque démo ci-dessous est le vrai site, affiché ici même. Change de format (ordinateur, tablette, mobile) et navigue comme sur le site d’origine.
+            {t('projects.lead')}
           </p>
         </Reveal>
 
@@ -39,20 +41,20 @@ export default function Projects() {
         </Reveal>
 
         <Reveal className="subhead">
-          <h3>Tous les projets</h3>
-          <p>Survole une carte pour un aperçu en direct, clique pour ouvrir la démo complète.</p>
+          <h3>{t('projects.allTitle')}</h3>
+          <p>{t('projects.allSub')}</p>
         </Reveal>
 
-        <div className="filters" role="tablist" aria-label="Filtrer par catégorie">
-          {CATEGORIES.map((c) => (
+        <div className="filters" role="tablist" aria-label={t('projects.filterLabel')}>
+          {CATEGORY_IDS.map((id) => (
             <button
-              key={c.id}
+              key={id}
               role="tab"
-              aria-selected={cat === c.id}
-              className={cat === c.id ? 'is-active' : ''}
-              onClick={() => setCat(c.id)}
+              aria-selected={cat === id}
+              className={cat === id ? 'is-active' : ''}
+              onClick={() => setCat(id)}
             >
-              {c.label} <small>{counts[c.id] || 0}</small>
+              {t(`projects.categories.${id}`)} <small>{counts[id] || 0}</small>
             </button>
           ))}
         </div>

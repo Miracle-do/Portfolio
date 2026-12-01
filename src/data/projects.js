@@ -1,14 +1,6 @@
 const PAGES = 'https://miracle-do.github.io'
 
-export const CATEGORIES = [
-  { id: 'all', label: 'Tous' },
-  { id: 'saas', label: 'Plateformes' },
-  { id: 'edu', label: 'Éducation' },
-  { id: 'client', label: 'Sites clients' },
-  { id: 'creative', label: 'Expériences' },
-]
-
-export const CATEGORY_LABEL = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.label]))
+export const CATEGORY_IDS = ['all', 'saas', 'edu', 'client', 'creative']
 
 /**
  * Champs d'un projet :
@@ -263,49 +255,4 @@ export const projects = [
     stack: ['HTML5 Canvas', 'JavaScript', 'CSS Animations'],
     live: 'https://miraclelohw.github.io/Constellation-/',
   },
-]
-
-export const services = [
-  {
-    icon: 'LayoutTemplate',
-    title: 'Sites et applications web',
-    text: 'Interfaces rapides et soignées, du site vitrine à l’application complète, en React, Laravel ou PHP.',
-  },
-  {
-    icon: 'Megaphone',
-    title: 'Présence digitale',
-    text: 'Logos, pages Facebook et réseaux sociaux pour que commerçants et PME soient visibles partout.',
-  },
-  {
-    icon: 'Layers',
-    title: 'Plateformes SaaS',
-    text: 'De l’idée à la mise en ligne : conception, architecture, développement et évolution de produits.',
-  },
-  {
-    icon: 'Users',
-    title: 'Formation et communauté',
-    text: 'Contenus pédagogiques et accompagnement de développeurs juniors avec DevFusion Squad.',
-  },
-]
-
-export const skills = [
-  { icon: 'Monitor', group: 'Front-end', items: ['React', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS'] },
-  { icon: 'Server', group: 'Back-end', items: ['PHP', 'Laravel', 'Node.js', 'Express', 'Python'] },
-  { icon: 'Database', group: 'Données et cloud', items: ['MySQL', 'Oracle PL/SQL', 'Firebase', 'Supabase', 'Vercel', 'Netlify'] },
-  { icon: 'Network', group: 'Systèmes et réseaux', items: ['C', 'Administration réseaux', 'Linux', 'Cybersécurité (en apprentissage)'] },
-]
-
-export const journey = [
-  { icon: 'GraduationCap', title: 'ENEAM — Université d’Abomey-Calavi', text: 'Licence en administration des réseaux informatiques.' },
-  { icon: 'Award', title: 'Baccalauréat', text: 'Obtenu avec la mention Bien (15/20).' },
-  { icon: 'Rocket', title: 'MIRACLE DIGITALE', text: 'Agence de présence digitale pour commerçants et entreprises locales.' },
-  { icon: 'Users', title: 'DevFusion Squad', text: 'Communauté de développeurs juniors que j’ai fondée.' },
-  { icon: 'Globe', title: 'SENUM', text: 'Participation à la SENUM.' },
-]
-
-export const process = [
-  { title: 'Écoute', text: 'Comprendre votre activité, vos clients et vos objectifs avant d’écrire une ligne de code.' },
-  { title: 'Conception', text: 'Structure, maquettes et choix techniques validés ensemble.' },
-  { title: 'Développement', text: 'Un code propre, performant et pensé pour le mobile, livré par étapes.' },
-  { title: 'Mise en ligne', text: 'Déploiement, tests et suivi pour que le site continue de performer.' },
 ]

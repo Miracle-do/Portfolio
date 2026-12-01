@@ -3,9 +3,10 @@ import { motion } from 'framer-motion'
 import { Maximize2, Hourglass } from 'lucide-react'
 import LiveFrame from './LiveFrame'
 import Poster from './Poster'
-import { CATEGORY_LABEL } from '../data/projects'
+import { useLang } from '../i18n'
 
 export default function ProjectCard({ project, onOpen }) {
+  const { t } = useLang()
   const [armed, setArmed] = useState(false) // l'iframe n'est chargé qu'au premier survol
   const arm = () => project.live && setArmed(true)
   const device = project.device || 'desktop'
@@ -26,29 +27,29 @@ export default function ProjectCard({ project, onOpen }) {
         className="card__media"
         role="button"
         tabIndex={0}
-        aria-label={`Ouvrir le projet ${project.title}`}
+        aria-label={t('projects.openProject', { title: project.title })}
         onClick={() => onOpen(project)}
         onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onOpen(project))}
       >
         <Poster project={project} withShot />
         {armed && (
           <div className="card__live">
-            <LiveFrame url={project.live} title={`Aperçu ${project.title}`} device={device} height={210} interactive={false} />
+            <LiveFrame url={project.live} title={t('projects.previewOf', { title: project.title })} device={device} height={210} interactive={false} />
           </div>
         )}
         <div className="card__overlay">
           <span className="pill">
             {project.live ? <Maximize2 size={14} /> : <Hourglass size={14} />}
-            {project.live ? 'Voir la démo en direct' : 'Voir les détails'}
+            {project.live ? t('projects.seeLive') : t('projects.seeDetails')}
           </span>
         </div>
-        <span className={`status status--${project.status === 'En ligne' ? 'live' : 'wip'}`}>
-          <i /> {project.status}
+        <span className={`status status--${project.online ? 'live' : 'wip'}`}>
+          <i /> {project.statusLabel}
         </span>
       </div>
 
       <div className="card__body">
-        <p className="card__cat">{CATEGORY_LABEL[project.category]}</p>
+        <p className="card__cat">{t(`projects.categories.${project.category}`)}</p>
         <h3>{project.title}</h3>
         <p className="card__tagline">{project.tagline}</p>
         <ul className="tags">

@@ -6,9 +6,10 @@ import FrameToolbar from './FrameToolbar'
 import Poster from './Poster'
 import Icon from './Icon'
 import { useMediaQuery } from '../hooks/useMediaQuery'
-import { CATEGORY_LABEL } from '../data/projects'
+import { useLang } from '../i18n'
 
 function Demo({ project }) {
+  const { t } = useLang()
   const [device, setDevice] = useState(project.device || 'desktop')
   const [reload, setReload] = useState(0)
   const narrow = useMediaQuery('(max-width: 639px)')
@@ -21,18 +22,19 @@ function Demo({ project }) {
         <FrameToolbar url={project.live} device={shown} onDevice={setDevice} onReload={() => setReload((n) => n + 1)} />
         <LiveFrame
           url={project.live}
-          title={`Démo ${project.title}`}
+          title={t('projects.demoOf', { title: project.title })}
           device={shown}
           height={height}
           reloadKey={reload}
         />
       </div>
-      <p className="hint">Démo en direct. Si l’aperçu reste vide, ouvre le site dans un nouvel onglet.</p>
+      <p className="hint">{t('projects.hint')}</p>
     </>
   )
 }
 
 export default function ProjectModal({ project, onClose, onPrev, onNext }) {
+  const { t } = useLang()
   useEffect(() => {
     if (!project) return
     const onKey = (e) => {
@@ -76,13 +78,13 @@ export default function ProjectModal({ project, onClose, onPrev, onNext }) {
                 <span className="modal__icon"><Icon name={project.icon} size={20} /></span>
                 <div>
                   <h3>{project.title}</h3>
-                  <p>{CATEGORY_LABEL[project.category]} · {project.status}</p>
+                  <p>{t(`projects.categories.${project.category}`)} · {project.statusLabel}</p>
                 </div>
               </div>
               <div className="modal__nav">
-                <button className="icon-btn" onClick={onPrev} aria-label="Projet précédent"><ChevronLeft size={18} /></button>
-                <button className="icon-btn" onClick={onNext} aria-label="Projet suivant"><ChevronRight size={18} /></button>
-                <button className="icon-btn" onClick={onClose} aria-label="Fermer"><X size={18} /></button>
+                <button className="icon-btn" onClick={onPrev} aria-label={t('projects.prev')}><ChevronLeft size={18} /></button>
+                <button className="icon-btn" onClick={onNext} aria-label={t('projects.next')}><ChevronRight size={18} /></button>
+                <button className="icon-btn" onClick={onClose} aria-label={t('projects.close')}><X size={18} /></button>
               </div>
             </header>
 
@@ -102,7 +104,7 @@ export default function ProjectModal({ project, onClose, onPrev, onNext }) {
                 </ul>
                 {project.live && (
                   <a className="btn btn--light" href={project.live} target="_blank" rel="noreferrer">
-                    Ouvrir le site <ArrowUpRight size={16} />
+                    {t('projects.openSite')} <ArrowUpRight size={16} />
                   </a>
                 )}
               </aside>
@@ -113,7 +115,7 @@ export default function ProjectModal({ project, onClose, onPrev, onNext }) {
                 ) : (
                   <div className="modal__soon">
                     <Poster project={project} large />
-                    <p className="hint">Ce projet est en cours de développement : la démo en ligne arrive bientôt.</p>
+                    <p className="hint">{t('projects.soon')}</p>
                   </div>
                 )}
               </div>

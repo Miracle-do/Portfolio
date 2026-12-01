@@ -1,12 +1,14 @@
 import { ExternalLink, Monitor, RotateCw, Smartphone, Tablet } from 'lucide-react'
+import { useLang } from '../i18n'
 
 const OPTIONS = [
-  { id: 'desktop', label: 'Ordinateur', Icon: Monitor },
-  { id: 'tablet', label: 'Tablette', Icon: Tablet },
-  { id: 'mobile', label: 'Mobile', Icon: Smartphone },
+  { id: 'desktop', Icon: Monitor },
+  { id: 'tablet', Icon: Tablet },
+  { id: 'mobile', Icon: Smartphone },
 ]
 
 export default function FrameToolbar({ url, device, onDevice, onReload }) {
+  const { t } = useLang()
   const host = url.replace(/^https?:\/\//, '').replace(/\/$/, '')
   return (
     <div className="toolbar">
@@ -18,8 +20,10 @@ export default function FrameToolbar({ url, device, onDevice, onReload }) {
         {host}
       </div>
       <div className="toolbar__actions">
-        <div className="seg" role="group" aria-label="Format d’affichage">
-          {OPTIONS.map(({ id, label, Icon }) => (
+        <div className="seg" role="group" aria-label={t('toolbar.format')}>
+          {OPTIONS.map(({ id, Icon }) => {
+            const label = t(`toolbar.${id}`)
+            return (
             <button
               key={id}
               className={device === id ? 'is-active' : ''}
@@ -30,12 +34,13 @@ export default function FrameToolbar({ url, device, onDevice, onReload }) {
             >
               <Icon size={15} />
             </button>
-          ))}
+            )
+          })}
         </div>
-        <button className="icon-btn" onClick={onReload} aria-label="Recharger l’aperçu" title="Recharger">
+        <button className="icon-btn" onClick={onReload} aria-label={t('toolbar.reload')} title={t('toolbar.reload')}>
           <RotateCw size={15} />
         </button>
-        <a className="icon-btn" href={url} target="_blank" rel="noreferrer" aria-label="Ouvrir dans un nouvel onglet" title="Ouvrir dans un nouvel onglet">
+        <a className="icon-btn" href={url} target="_blank" rel="noreferrer" aria-label={t('toolbar.newTab')} title={t('toolbar.newTab')}>
           <ExternalLink size={15} />
         </a>
       </div>

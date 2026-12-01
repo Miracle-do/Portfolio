@@ -1,15 +1,15 @@
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
 import { Check } from 'lucide-react'
 import LiveFrame from './LiveFrame'
 import FrameToolbar from './FrameToolbar'
 import Icon from './Icon'
 import { useMediaQuery } from '../hooks/useMediaQuery'
-import { projects } from '../data/projects'
-
-const items = projects.filter((p) => p.spotlight && p.live)
+import { useLang } from '../i18n'
 
 export default function Showcase() {
+  const { t, projects } = useLang()
+  const items = useMemo(() => projects.filter((p) => p.spotlight && p.live), [projects])
   const ref = useRef(null)
   const near = useInView(ref, { once: true, margin: '300px' }) // on ne charge la démo que près de l'écran
   const [id, setId] = useState(items[0].id)
@@ -28,7 +28,7 @@ export default function Showcase() {
 
   return (
     <div className="showcase" ref={ref} style={{ '--accent': p.accent }}>
-      <div className="showcase__tabs" role="tablist" aria-label="Choisir une démo">
+      <div className="showcase__tabs" role="tablist" aria-label={t('projects.pickDemo')}>
         {items.map((item) => (
           <button
             key={item.id}
@@ -51,7 +51,7 @@ export default function Showcase() {
         <div className="browser">
           <FrameToolbar url={p.live} device={shown} onDevice={setDevice} onReload={() => setReload((n) => n + 1)} />
           {near ? (
-            <LiveFrame url={p.live} title={`Démo ${p.title}`} device={shown} height={height} reloadKey={reload} />
+            <LiveFrame url={p.live} title={t('projects.demoOf', { title: p.title })} device={shown} height={height} reloadKey={reload} />
           ) : (
             <div style={{ height }} />
           )}

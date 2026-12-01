@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
+import LangToggle from './LangToggle'
+import { useLang } from '../i18n'
 
-const links = [
-  { id: 'services', label: 'Services' },
-  { id: 'projects', label: 'Projets' },
-  { id: 'about', label: 'Parcours' },
-  { id: 'process', label: 'Méthode' },
-]
+const LINKS = ['services', 'projects', 'about', 'process']
 
 export default function Navbar() {
+  const { t } = useLang()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
@@ -31,7 +29,7 @@ export default function Navbar() {
   }, [open])
 
   useEffect(() => {
-    const ids = [...links.map((l) => l.id), 'contact']
+    const ids = [...LINKS, 'contact']
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' },
@@ -47,23 +45,26 @@ export default function Navbar() {
     <header className={`nav ${scrolled ? 'nav--solid' : ''}`}>
       <motion.span className="nav__progress" style={{ scaleX: progress }} />
       <div className="container nav__inner">
-        <a href="#top" className="nav__logo" aria-label="Accueil">
+        <a href="#top" className="nav__logo" aria-label={t('nav.home')}>
           <span className="nav__mark">M</span>
           <span>Miracle LOHOUNME</span>
         </a>
         <nav className={`nav__links ${open ? 'is-open' : ''}`}>
-          {links.map((l) => (
-            <a key={l.id} href={`#${l.id}`} className={active === l.id ? 'is-active' : ''} onClick={() => setOpen(false)}>
-              {l.label}
+          {LINKS.map((id) => (
+            <a key={id} href={`#${id}`} className={active === id ? 'is-active' : ''} onClick={() => setOpen(false)}>
+              {t(`nav.${id}`)}
             </a>
           ))}
           <a href="#contact" className="btn btn--light btn--sm" onClick={() => setOpen(false)}>
-            Me contacter <ArrowUpRight size={15} />
+            {t('nav.contact')} <ArrowUpRight size={15} />
           </a>
         </nav>
-        <button className="nav__toggle" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="nav__tools">
+          <LangToggle />
+          <button className="nav__toggle" onClick={() => setOpen(!open)} aria-label={t('nav.menu')} aria-expanded={open}>
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
     </header>
   )
