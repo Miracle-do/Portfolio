@@ -4,11 +4,10 @@ import { useLang } from '../i18n'
 export default function Process() {
   const { t } = useLang()
   return (
-    <section id="process" className="section section--alt">
+    <section id="process" className="section">
       <div className="container">
-        <Reveal>
-          <p className="eyebrow">{t('process.eyebrow')}</p>
-          <h2>{t('process.title')} <span className="grad">{t('process.titleGrad')}</span></h2>
+        <Reveal className="sectiontitle">
+          <h2><span className="t1">{t('process.title')}</span> <span className="t2">{t('process.titleGrad')}</span></h2>
         </Reveal>
         <ol className="steps">
           {t('process.steps').map((s, i) => (

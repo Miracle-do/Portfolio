@@ -1,9 +1,10 @@
+import Intro from './components/Intro'
+import Cursor from './components/Cursor'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import Marquee from './components/Marquee'
-import Services from './components/Services'
-import Projects from './components/Projects'
 import About from './components/About'
+import Projects from './components/Projects'
+import Services from './components/Services'
 import Process from './components/Process'
 import Contact from './components/Contact'
 import { useLang } from './i18n'
@@ -14,13 +15,15 @@ export default function App() {
   const { t } = useLang()
   return (
     <>
+      <div className="bg" aria-hidden="true" />
+      <Intro />
+      <Cursor />
       <Navbar />
       <main>
         <Hero />
-        <Marquee />
-        <Services />
-        <Projects />
         <About />
+        <Projects />
+        <Services />
         <Process />
         <Contact />
       </main>

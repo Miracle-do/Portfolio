@@ -5,12 +5,11 @@ import { useLang } from '../i18n'
 export default function Services() {
   const { t } = useLang()
   return (
-    <section id="services" className="section section--alt">
+    <section id="services" className="section">
       <div className="container">
-        <Reveal>
-          <p className="eyebrow">{t('services.eyebrow')}</p>
-          <h2>{t('services.title')} <span className="grad">{t('services.titleGrad')}</span></h2>
-          <p className="lead">{t('services.lead')}</p>
+        <Reveal className="sectiontitle">
+          <h2><span className="t1">{t('services.title')}</span> <span className="t2">{t('services.titleGrad')}</span></h2>
+          <p className="sectiontitle__sub">{t('services.lead')}</p>
         </Reveal>
         <div className="services">
           {t('services.items').map((s, i) => (

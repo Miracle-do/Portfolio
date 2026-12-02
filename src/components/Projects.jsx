@@ -1,14 +1,23 @@
 import { useCallback, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Reveal from './Reveal'
-import Showcase from './Showcase'
+import Icon from './Icon'
+import TechIcon from './TechIcon'
 import ProjectCard from './ProjectCard'
 import ProjectModal from './ProjectModal'
 import { CATEGORY_IDS } from '../data/projects'
+import { stackGroups } from '../data/stack'
 import { useLang } from '../i18n'
+
+const TABS = [
+  ['projects', 'Code'],
+  ['journey', 'Award'],
+  ['stack', 'Layers'],
+]
 
 export default function Projects() {
   const { t, projects } = useLang()
+  const [tab, setTab] = useState('projects')
   const [cat, setCat] = useState('all')
   const [openId, setOpenId] = useState(null)
 
@@ -26,46 +35,81 @@ export default function Projects() {
   const next = useCallback(() => setOpenId(list[(index + 1) % list.length].id), [list, index])
 
   return (
-    <section id="projects" className="section">
+    <section id="projects" className="section showcase">
       <div className="container">
-        <Reveal>
-          <p className="eyebrow">{t('projects.eyebrow')}</p>
-          <h2>{t('projects.title')} <span className="grad">{t('projects.titleGrad')}</span></h2>
-          <p className="lead">
-            {t('projects.lead')}
-          </p>
+        <Reveal className="sectiontitle">
+          <h2>
+            <span className="t1">{t('showcase.title')}</span> <span className="t2">{t('showcase.titleB')}</span>
+          </h2>
         </Reveal>
 
         <Reveal delay={0.05}>
-          <Showcase />
-        </Reveal>
-
-        <Reveal className="subhead">
-          <h3>{t('projects.allTitle')}</h3>
-          <p>{t('projects.allSub')}</p>
-        </Reveal>
-
-        <div className="filters" role="tablist" aria-label={t('projects.filterLabel')}>
-          {CATEGORY_IDS.map((id) => (
-            <button
-              key={id}
-              role="tab"
-              aria-selected={cat === id}
-              className={cat === id ? 'is-active' : ''}
-              onClick={() => setCat(id)}
-            >
-              {t(`projects.categories.${id}`)} <small>{counts[id] || 0}</small>
-            </button>
-          ))}
-        </div>
-
-        <motion.div layout className="grid">
-          <AnimatePresence mode="popLayout">
-            {list.map((p) => (
-              <ProjectCard key={p.id} project={p} onOpen={(proj) => setOpenId(proj.id)} />
+          <div className="tabs3" role="tablist" aria-label={t('showcase.title')}>
+            {TABS.map(([id, icon]) => (
+              <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'is-active' : ''} onClick={() => setTab(id)}>
+                <Icon name={icon} size={17} />
+                <span>{t(`showcase.tabs.${id}`)}</span>
+              </button>
             ))}
+          </div>
+        </Reveal>
+
+        <div className="showcase__panel">
+          <AnimatePresence mode="wait">
+            {tab === 'projects' && (
+              <motion.div key="projects" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
+                <p className="showcase__sub">{t('projects.allSub')}</p>
+                <div className="filters" role="tablist" aria-label={t('projects.filterLabel')}>
+                  {CATEGORY_IDS.map((id) => (
+                    <button key={id} role="tab" aria-selected={cat === id} className={cat === id ? 'is-active' : ''} onClick={() => setCat(id)}>
+                      {t(`projects.categories.${id}`)} <small>{counts[id] || 0}</small>
+                    </button>
+                  ))}
+                </div>
+                <motion.div layout className="pgrid">
+                  <AnimatePresence mode="popLayout">
+                    {list.map((p) => (
+                      <ProjectCard key={p.id} project={p} onOpen={(proj) => setOpenId(proj.id)} />
+                    ))}
+                  </AnimatePresence>
+                </motion.div>
+              </motion.div>
+            )}
+
+            {tab === 'journey' && (
+              <motion.ol key="journey" className="jgrid" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
+                {t('showcase.journey').map((j) => (
+                  <li key={j.title} className="jcard">
+                    <span className="jcard__icon"><Icon name={j.icon} size={20} /></span>
+                    <h3>{j.title}</h3>
+                    <p>{j.text}</p>
+                  </li>
+                ))}
+              </motion.ol>
+            )}
+
+            {tab === 'stack' && (
+              <motion.div key="stack" className="stack" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
+                {stackGroups.map((g) => (
+                  <div key={g.id} className="stack__group">
+                    <h3>{t(`showcase.groups.${g.id}`)}</h3>
+                    <ul>
+                      {g.items.map((it) => {
+                        const name = it.nameKey ? t(it.nameKey) : it.name
+                        return (
+                          <li key={name} className="tile">
+                            <TechIcon icon={it.icon} size={30} />
+                            <span>{name}</span>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </motion.div>
+            )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
 
       <ProjectModal project={current} onClose={close} onPrev={prev} onNext={next} />

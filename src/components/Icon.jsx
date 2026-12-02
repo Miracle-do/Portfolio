@@ -1,12 +1,12 @@
 import {
   Armchair, Award, Building2, Code, Database, FileUser, Globe, GraduationCap, Heart, Hotel,
-  Layers, LayoutTemplate, Megaphone, MessageCircleHeart, Monitor, Network, Orbit, Rocket,
+  Layers, LayoutTemplate, Mail, MapPin, Megaphone, Pin, Send, User, MessageSquare, Clock, Languages, ExternalLink, ArrowUpRight, Download, FolderOpen, MessageCircleHeart, Monitor, Network, Orbit, Rocket,
   School, Server, ShieldCheck, Shirt, ShoppingCart, Sparkles, Sprout, Store, Users,
 } from 'lucide-react'
 
 const MAP = {
   Armchair, Award, Building2, Code, Database, FileUser, Globe, GraduationCap, Heart, Hotel,
-  Layers, LayoutTemplate, Megaphone, MessageCircleHeart, Monitor, Network, Orbit, Rocket,
+  Layers, LayoutTemplate, Mail, MapPin, Megaphone, Pin, Send, User, MessageSquare, Clock, Languages, ExternalLink, ArrowUpRight, Download, FolderOpen, MessageCircleHeart, Monitor, Network, Orbit, Rocket,
   School, Server, ShieldCheck, Shirt, ShoppingCart, Sparkles, Sprout, Store, Users,
 }
 
