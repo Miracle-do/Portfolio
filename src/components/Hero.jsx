@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Mail } from 'lucide-react'
 import Lanyard from './Lanyard'
 import Marquee from './Marquee'
+import AiTiles from './AiTiles'
 import { GithubIcon, WhatsappIcon } from './Icons'
 import { useTypewriter } from '../hooks/useTypewriter'
 import { useLang } from '../i18n'
@@ -16,6 +17,7 @@ export default function Hero() {
 
   return (
     <section id="top" className="hero">
+      <AiTiles />
       <div className="container hero__inner">
         <div className="hero__copy">
           <motion.span className="toppill" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.9 }}>
