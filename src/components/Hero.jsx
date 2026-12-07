@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Mail } from 'lucide-react'
+import { Mail, Sparkles } from 'lucide-react'
 import Lanyard from './Lanyard'
 import Marquee from './Marquee'
 import AiTiles from './AiTiles'
@@ -21,7 +21,7 @@ export default function Hero() {
       <div className="container hero__inner">
         <div className="hero__copy">
           <motion.span className="toppill" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.9 }}>
-            <span aria-hidden="true">✨</span> {t('hero.pill')} <span aria-hidden="true">›</span>
+            <Sparkles size={14} aria-hidden="true" /> {t('hero.pill')} <span aria-hidden="true">›</span>
           </motion.span>
 
           <motion.h1 className="neon-title" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 4, duration: 0.7 }}>

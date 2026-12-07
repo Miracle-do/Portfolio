@@ -23,6 +23,14 @@ export const stackGroups = [
     ],
   },
   {
+    id: 'mobile',
+    items: [
+      { nameKey: 'showcase.items.mobileApps', icon: 'Smartphone' },
+      { nameKey: 'showcase.items.mobileFirst', icon: 'Monitor' },
+      { nameKey: 'showcase.items.touch', icon: 'Layers' },
+    ],
+  },
+  {
     id: 'data',
     items: [
       { name: 'MySQL', icon: 'siMysql' },

@@ -1,7 +1,7 @@
 export default {
   meta: {
-    title: 'Miracle LOHOUNME — Developer & Digital Ecosystem Architect',
-    description: 'Miracle LOHOUNME — full-stack developer and entrepreneur in Cotonou, Benin. Founder of MIRACLE DIGITALE and DevFusion Squad.',
+    title: 'Miracle LOHOUNME — Full-stack Web & Mobile Developer · Cotonou',
+    description: 'Miracle LOHOUNME — full-stack web and mobile developer and entrepreneur in Cotonou, Benin. Founder of MIRACLE DIGITALE and DevFusion Squad.',
   },
   nav: {
     home: 'Home',
@@ -21,13 +21,13 @@ export default {
   hero: {
     pill: 'Innovation for the future',
     welcome: 'Welcome to my portfolio',
-    roles: ['Full-stack developer', 'Founder of MIRACLE DIGITALE', 'SaaS platform builder', 'Founder of DevFusion Squad'],
-    desc: 'I build fast, polished websites and platforms with React, Laravel and modern web technologies.',
+    roles: ['Web and mobile developer', 'Full-stack developer', 'Founder of MIRACLE DIGITALE', 'SaaS platform builder', 'Founder of DevFusion Squad'],
+    desc: 'I build fast, polished websites, platforms and mobile apps with React, Laravel and modern technologies.',
     skills: ['React', 'Laravel', 'Node.js', 'PHP'],
     scroll: 'Scroll',
   },
   badge: {
-    role: 'Full-stack developer',
+    role: 'Web and mobile developer',
     hint: 'Grab the card and throw it',
     alt: 'Portrait of Miracle LOHOUNME',
   },
@@ -39,6 +39,7 @@ export default {
     lead: 'One point of contact for the design, development and visibility of your project.',
     items: [
       { icon: 'LayoutTemplate', title: 'Websites and web apps', text: 'Fast, polished interfaces, from a showcase site to a full application, built with React, Laravel or PHP.' },
+      { icon: 'Smartphone', title: 'Mobile apps', text: 'Smooth mobile apps designed for everyday use, from mockup to release.' },
       { icon: 'Megaphone', title: 'Digital presence', text: 'Logos, Facebook pages and social media so shopkeepers and small businesses are visible everywhere.' },
       { icon: 'Layers', title: 'SaaS platforms', text: 'From idea to launch: design, architecture, development and ongoing evolution of products.' },
       { icon: 'Users', title: 'Training and community', text: 'Learning content and mentoring for junior developers with DevFusion Squad.' },
@@ -80,13 +81,13 @@ export default {
     tag: 'Passionate about coding and creative technology',
     hello: 'Hello, I’m',
     name: 'Miracle LOHOUNME',
-    bio: 'Based in Cotonou, I taught myself full-stack development while studying computer network administration at ENEAM. I founded MIRACLE DIGITALE to help Beninese shopkeepers and small businesses gain visibility, and DevFusion Squad to grow a community of junior developers.',
+    bio: 'Based in Cotonou, I am a self-taught full-stack developer: I design and deliver websites, web platforms and mobile apps. I founded MIRACLE DIGITALE to help Beninese shopkeepers and small businesses gain visibility, and DevFusion Squad to grow a community of junior developers.',
     quote: 'I don’t separate tech from product: an interface should be clear, fast and useful to the person using it.',
     cv: 'Download CV',
     viewProjects: 'View projects',
     robotHint: 'Click the robot',
     stats: [
-      { label: 'Total projects', desc: 'Web solutions crafted' },
+      { label: 'Total projects', desc: 'Web and mobile solutions crafted' },
       { label: 'Live demos', desc: 'Sites you can try right now' },
       { label: 'Ventures founded', desc: 'MIRACLE DIGITALE and DevFusion Squad' },
     ],
@@ -96,14 +97,13 @@ export default {
     titleB: 'Showcase',
     tabs: { projects: 'Projects', journey: 'Background', stack: 'Tech stack' },
     journey: [
-      { icon: 'GraduationCap', title: 'ENEAM — University of Abomey-Calavi', text: 'Bachelor’s degree in computer network administration.' },
       { icon: 'Award', title: 'Baccalauréat', text: 'Passed with honors (15/20, “Bien”).' },
       { icon: 'Rocket', title: 'MIRACLE DIGITALE', text: 'Digital presence agency for shopkeepers and local businesses.' },
       { icon: 'Users', title: 'DevFusion Squad', text: 'A community of junior developers that I founded.' },
       { icon: 'Globe', title: 'SENUM', text: 'Participant in SENUM.' },
     ],
-    groups: { front: 'Frontend', back: 'Backend', data: 'Data and cloud', sys: 'Systems and networks' },
-    items: { network: 'Network administration', security: 'Cybersecurity (learning)' },
+    groups: { front: 'Frontend', back: 'Backend', mobile: 'Mobile', data: 'Data and cloud', sys: 'Systems and networks' },
+    items: { network: 'Network administration', security: 'Cybersecurity (learning)', mobileApps: 'Mobile apps', mobileFirst: 'Mobile-first interfaces', touch: 'Touch-first experience' },
   },
   process: {
     eyebrow: 'Process',
@@ -126,7 +126,7 @@ export default {
     name: 'Your name',
     namePh: 'Full name',
     type: 'Project type',
-    types: ['Showcase website', 'Web app / SaaS', 'Digital presence (logo, social media)', 'Other'],
+    types: ['Showcase website', 'Web app / SaaS', 'Mobile app', 'Digital presence (logo, social media)', 'Other'],
     message: 'Your message',
     messagePh: 'Tell me about your business and what you’d like to build…',
     send: 'Send via WhatsApp',

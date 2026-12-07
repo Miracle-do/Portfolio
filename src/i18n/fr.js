@@ -1,7 +1,7 @@
 export default {
   meta: {
-    title: 'Miracle LOHOUNME — Développeur & Architecte d’écosystèmes numériques',
-    description: 'Miracle LOHOUNME — développeur full-stack et entrepreneur à Cotonou, Bénin. Fondateur de MIRACLE DIGITALE et DevFusion Squad.',
+    title: 'Miracle LOHOUNME — Développeur Full-stack Web & Mobile · Cotonou',
+    description: 'Miracle LOHOUNME — développeur full-stack web et mobile, et entrepreneur à Cotonou, Bénin. Fondateur de MIRACLE DIGITALE et DevFusion Squad.',
   },
   nav: {
     home: 'Accueil',
@@ -21,13 +21,13 @@ export default {
   hero: {
     pill: 'Innovation pour l’avenir',
     welcome: 'Bienvenue sur mon portfolio',
-    roles: ['Développeur full-stack', 'Fondateur de MIRACLE DIGITALE', 'Créateur de plateformes SaaS', 'Fondateur de DevFusion Squad'],
-    desc: 'Je conçois des sites et des plateformes rapides et soignés avec React, Laravel et les technologies web modernes.',
+    roles: ['Développeur web et mobile', 'Développeur full-stack', 'Fondateur de MIRACLE DIGITALE', 'Créateur de plateformes SaaS', 'Fondateur de DevFusion Squad'],
+    desc: 'Je conçois des sites, des plateformes et des applications mobiles rapides et soignés avec React, Laravel et les technologies modernes.',
     skills: ['React', 'Laravel', 'Node.js', 'PHP'],
     scroll: 'Défiler',
   },
   badge: {
-    role: 'Développeur full-stack',
+    role: 'Développeur web et mobile',
     hint: 'Attrape la carte et lance-la',
     alt: 'Portrait de Miracle LOHOUNME',
   },
@@ -39,6 +39,7 @@ export default {
     lead: 'Un seul interlocuteur pour la conception, le développement et la visibilité de votre projet.',
     items: [
       { icon: 'LayoutTemplate', title: 'Sites et applications web', text: 'Interfaces rapides et soignées, du site vitrine à l’application complète, en React, Laravel ou PHP.' },
+      { icon: 'Smartphone', title: 'Applications mobiles', text: 'Des applications mobiles fluides et pensées pour l’usage quotidien, de la maquette à la publication.' },
       { icon: 'Megaphone', title: 'Présence digitale', text: 'Logos, pages Facebook et réseaux sociaux pour que commerçants et PME soient visibles partout.' },
       { icon: 'Layers', title: 'Plateformes SaaS', text: 'De l’idée à la mise en ligne : conception, architecture, développement et évolution de produits.' },
       { icon: 'Users', title: 'Formation et communauté', text: 'Contenus pédagogiques et accompagnement de développeurs juniors avec DevFusion Squad.' },
@@ -80,13 +81,13 @@ export default {
     tag: 'Passionné de code et de technologies créatives',
     hello: 'Bonjour, je suis',
     name: 'Miracle LOHOUNME',
-    bio: 'Basé à Cotonou, je me suis formé en autodidacte au développement full-stack, tout en étudiant l’administration des réseaux informatiques à l’ENEAM. J’ai fondé MIRACLE DIGITALE pour aider les commerçants et PME béninoises à gagner en visibilité, et DevFusion Squad pour faire grandir une communauté de développeurs juniors.',
+    bio: 'Basé à Cotonou, je suis développeur full-stack autodidacte : je conçois et je livre des sites, des plateformes web et des applications mobiles. J’ai fondé MIRACLE DIGITALE pour aider les commerçants et PME béninoises à gagner en visibilité, et DevFusion Squad pour faire grandir une communauté de développeurs juniors.',
     quote: 'Je ne sépare pas la technique du produit : une interface doit être claire, rapide et utile à la personne qui l’utilise.',
     cv: 'Télécharger mon CV',
     viewProjects: 'Voir mes projets',
     robotHint: 'Clique sur le robot',
     stats: [
-      { label: 'Projets réalisés', desc: 'Solutions web conçues' },
+      { label: 'Projets réalisés', desc: 'Solutions web et mobiles conçues' },
       { label: 'Démos en ligne', desc: 'Sites consultables en direct' },
       { label: 'Structures fondées', desc: 'MIRACLE DIGITALE et DevFusion Squad' },
     ],
@@ -96,14 +97,13 @@ export default {
     titleB: 'Showcase',
     tabs: { projects: 'Projets', journey: 'Parcours', stack: 'Stack technique' },
     journey: [
-      { icon: 'GraduationCap', title: 'ENEAM — Université d’Abomey-Calavi', text: 'Licence en administration des réseaux informatiques.' },
       { icon: 'Award', title: 'Baccalauréat', text: 'Obtenu avec la mention Bien (15/20).' },
       { icon: 'Rocket', title: 'MIRACLE DIGITALE', text: 'Agence de présence digitale pour commerçants et entreprises locales.' },
       { icon: 'Users', title: 'DevFusion Squad', text: 'Communauté de développeurs juniors que j’ai fondée.' },
       { icon: 'Globe', title: 'SENUM', text: 'Participation à la SENUM.' },
     ],
-    groups: { front: 'Frontend', back: 'Backend', data: 'Données et cloud', sys: 'Systèmes et réseaux' },
-    items: { network: 'Administration réseaux', security: 'Cybersécurité (en apprentissage)' },
+    groups: { front: 'Frontend', back: 'Backend', mobile: 'Mobile', data: 'Données et cloud', sys: 'Systèmes et réseaux' },
+    items: { network: 'Administration réseaux', security: 'Cybersécurité (en apprentissage)', mobileApps: 'Applications mobiles', mobileFirst: 'Interfaces mobile first', touch: 'Expérience tactile' },
   },
   process: {
     eyebrow: 'Méthode',
@@ -126,7 +126,7 @@ export default {
     name: 'Votre nom',
     namePh: 'Nom et prénom',
     type: 'Type de projet',
-    types: ['Site vitrine', 'Application web / SaaS', 'Présence digitale (logo, réseaux)', 'Autre'],
+    types: ['Site vitrine', 'Application web / SaaS', 'Application mobile', 'Présence digitale (logo, réseaux)', 'Autre'],
     message: 'Votre message',
     messagePh: 'Parlez-moi de votre activité et de ce que vous souhaitez réaliser…',
     send: 'Envoyer via WhatsApp',

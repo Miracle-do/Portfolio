@@ -1,13 +1,13 @@
 import {
   Armchair, Award, Building2, Code, Database, FileUser, Globe, GraduationCap, Heart, Hotel,
   Layers, LayoutTemplate, Mail, MapPin, Megaphone, Pin, Send, User, MessageSquare, Clock, Languages, ExternalLink, ArrowUpRight, Download, FolderOpen, MessageCircleHeart, Monitor, Network, Orbit, Rocket,
-  School, Server, ShieldCheck, Shirt, ShoppingCart, Sparkles, Sprout, Store, Users,
+  School, Server, ShieldCheck, Shirt, ShoppingCart, Smartphone, Sparkles, Sprout, Store, Users,
 } from 'lucide-react'
 
 const MAP = {
   Armchair, Award, Building2, Code, Database, FileUser, Globe, GraduationCap, Heart, Hotel,
   Layers, LayoutTemplate, Mail, MapPin, Megaphone, Pin, Send, User, MessageSquare, Clock, Languages, ExternalLink, ArrowUpRight, Download, FolderOpen, MessageCircleHeart, Monitor, Network, Orbit, Rocket,
-  School, Server, ShieldCheck, Shirt, ShoppingCart, Sparkles, Sprout, Store, Users,
+  School, Server, ShieldCheck, Shirt, ShoppingCart, Smartphone, Sparkles, Sprout, Store, Users,
 }
 
 export default function Icon({ name, size = 20, strokeWidth = 1.75, ...rest }) {

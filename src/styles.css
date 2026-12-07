@@ -354,6 +354,7 @@ ul, ol, dl { list-style: none; margin: 0; padding: 0; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
   .jgrid, .services, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .modal { align-items: center; justify-content: center; padding: 1.2rem; }
   .modal__panel { width: min(1180px, 100%); height: auto; max-height: 100%; border-radius: 22px; border: 1px solid var(--line-2); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7); }
   .modal__head { padding: 1rem 1.3rem; }
@@ -386,7 +387,9 @@ ul, ol, dl { list-style: none; margin: 0; padding: 0; }
   .about__robot { justify-self: end; width: min(430px, 100%); }
   .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3rem; }
   .jgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .services { grid-template-columns: repeat(6, minmax(0, 1fr)); } /* 5 cartes : 3 en haut, 2 en bas */
+  .service { grid-column: span 2; }
+  .service:nth-child(n + 4), .service:last-child:nth-child(odd) { grid-column: span 3; }
   .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .contact__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; }
   .modal__body { flex-direction: row; gap: 1.5rem; }
