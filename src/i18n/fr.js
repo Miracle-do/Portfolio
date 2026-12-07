@@ -1,7 +1,7 @@
 export default {
   meta: {
     title: 'Miracle LOHOUNME — Développeur Full-stack Web & Mobile · Cotonou',
-    description: 'Miracle LOHOUNME — développeur full-stack web et mobile, et entrepreneur à Cotonou, Bénin. Fondateur de MIRACLE DIGITALE et DevFusion Squad.',
+    description: 'Miracle LOHOUNME — développeur full-stack web et mobile, administrateur réseaux et entrepreneur à Cotonou, Bénin. Fondateur de MIRACLE DIGITALE et DevFusion Squad.',
   },
   nav: {
     home: 'Accueil',
@@ -21,7 +21,7 @@ export default {
   hero: {
     pill: 'Innovation pour l’avenir',
     welcome: 'Bienvenue sur mon portfolio',
-    roles: ['Développeur web et mobile', 'Développeur full-stack', 'Fondateur de MIRACLE DIGITALE', 'Créateur de plateformes SaaS', 'Fondateur de DevFusion Squad'],
+    roles: ['Développeur web et mobile', 'Administrateur réseaux', 'Développeur full-stack', 'Fondateur de MIRACLE DIGITALE', 'Créateur de plateformes SaaS', 'Fondateur de DevFusion Squad'],
     desc: 'Je conçois des sites, des plateformes et des applications mobiles rapides et soignés avec React, Flutter, Laravel et les technologies modernes.',
     skills: ['React', 'Flutter', 'Laravel', 'Node.js', 'PHP'],
     scroll: 'Défiler',
@@ -81,7 +81,7 @@ export default {
     tag: 'Passionné de code et de technologies créatives',
     hello: 'Bonjour, je suis',
     name: 'Miracle LOHOUNME',
-    bio: 'Basé à Cotonou, je suis développeur full-stack autodidacte : je conçois et je livre des sites, des plateformes web et des applications mobiles. J’ai fondé MIRACLE DIGITALE pour aider les commerçants et PME béninoises à gagner en visibilité, et DevFusion Squad pour faire grandir une communauté de développeurs juniors.',
+    bio: 'Basé à Cotonou, je suis développeur full-stack autodidacte et administrateur réseaux (VLAN, protocoles) : je conçois et je livre des sites, des plateformes web et des applications mobiles. J’ai fondé MIRACLE DIGITALE pour aider les commerçants et PME béninoises à gagner en visibilité, et DevFusion Squad pour faire grandir une communauté de développeurs juniors.',
     quote: 'Je ne sépare pas la technique du produit : une interface doit être claire, rapide et utile à la personne qui l’utilise.',
     cv: 'Télécharger mon CV',
     viewProjects: 'Voir mes projets',
@@ -97,13 +97,14 @@ export default {
     titleB: 'Showcase',
     tabs: { projects: 'Projets', journey: 'Parcours', stack: 'Stack technique' },
     journey: [
+      { icon: 'GraduationCap', title: 'ENEAM — Université d’Abomey-Calavi', text: 'Licence en administration des réseaux informatiques.' },
       { icon: 'Award', title: 'Baccalauréat', text: 'Obtenu avec la mention Bien (15/20).' },
       { icon: 'Rocket', title: 'MIRACLE DIGITALE', text: 'Agence de présence digitale pour commerçants et entreprises locales.' },
       { icon: 'Users', title: 'DevFusion Squad', text: 'Communauté de développeurs juniors que j’ai fondée.' },
       { icon: 'Globe', title: 'SENUM', text: 'Participation à la SENUM.' },
     ],
     groups: { front: 'Frontend', back: 'Backend', mobile: 'Mobile', data: 'Données et cloud', sys: 'Systèmes et réseaux' },
-    items: { network: 'Administration réseaux', security: 'Cybersécurité (en apprentissage)', mobileFirst: 'Interfaces mobile first' },
+    items: { network: 'Administration réseaux', vlan: 'VLAN', protocols: 'Protocoles réseau', security: 'Cybersécurité (en apprentissage)', mobileFirst: 'Interfaces mobile first' },
   },
   process: {
     eyebrow: 'Méthode',

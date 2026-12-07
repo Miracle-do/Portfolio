@@ -1,7 +1,7 @@
 export default {
   meta: {
     title: 'Miracle LOHOUNME — Full-stack Web & Mobile Developer · Cotonou',
-    description: 'Miracle LOHOUNME — full-stack web and mobile developer and entrepreneur in Cotonou, Benin. Founder of MIRACLE DIGITALE and DevFusion Squad.',
+    description: 'Miracle LOHOUNME — full-stack web and mobile developer, network administrator and entrepreneur in Cotonou, Benin. Founder of MIRACLE DIGITALE and DevFusion Squad.',
   },
   nav: {
     home: 'Home',
@@ -21,7 +21,7 @@ export default {
   hero: {
     pill: 'Innovation for the future',
     welcome: 'Welcome to my portfolio',
-    roles: ['Web and mobile developer', 'Full-stack developer', 'Founder of MIRACLE DIGITALE', 'SaaS platform builder', 'Founder of DevFusion Squad'],
+    roles: ['Web and mobile developer', 'Network administrator', 'Full-stack developer', 'Founder of MIRACLE DIGITALE', 'SaaS platform builder', 'Founder of DevFusion Squad'],
     desc: 'I build fast, polished websites, platforms and mobile apps with React, Flutter, Laravel and modern technologies.',
     skills: ['React', 'Flutter', 'Laravel', 'Node.js', 'PHP'],
     scroll: 'Scroll',
@@ -81,7 +81,7 @@ export default {
     tag: 'Passionate about coding and creative technology',
     hello: 'Hello, I’m',
     name: 'Miracle LOHOUNME',
-    bio: 'Based in Cotonou, I am a self-taught full-stack developer: I design and deliver websites, web platforms and mobile apps. I founded MIRACLE DIGITALE to help Beninese shopkeepers and small businesses gain visibility, and DevFusion Squad to grow a community of junior developers.',
+    bio: 'Based in Cotonou, I am a self-taught full-stack developer and network administrator (VLAN, protocols): I design and deliver websites, web platforms and mobile apps. I founded MIRACLE DIGITALE to help Beninese shopkeepers and small businesses gain visibility, and DevFusion Squad to grow a community of junior developers.',
     quote: 'I don’t separate tech from product: an interface should be clear, fast and useful to the person using it.',
     cv: 'Download CV',
     viewProjects: 'View projects',
@@ -97,13 +97,14 @@ export default {
     titleB: 'Showcase',
     tabs: { projects: 'Projects', journey: 'Background', stack: 'Tech stack' },
     journey: [
+      { icon: 'GraduationCap', title: 'ENEAM — University of Abomey-Calavi', text: 'Bachelor’s degree in computer network administration.' },
       { icon: 'Award', title: 'Baccalauréat', text: 'Passed with honors (15/20, “Bien”).' },
       { icon: 'Rocket', title: 'MIRACLE DIGITALE', text: 'Digital presence agency for shopkeepers and local businesses.' },
       { icon: 'Users', title: 'DevFusion Squad', text: 'A community of junior developers that I founded.' },
       { icon: 'Globe', title: 'SENUM', text: 'Participant in SENUM.' },
     ],
     groups: { front: 'Frontend', back: 'Backend', mobile: 'Mobile', data: 'Data and cloud', sys: 'Systems and networks' },
-    items: { network: 'Network administration', security: 'Cybersecurity (learning)', mobileFirst: 'Mobile-first interfaces' },
+    items: { network: 'Network administration', vlan: 'VLAN', protocols: 'Network protocols', security: 'Cybersecurity (learning)', mobileFirst: 'Mobile-first interfaces' },
   },
   process: {
     eyebrow: 'Process',

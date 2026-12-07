@@ -48,6 +48,8 @@ export const stackGroups = [
       { name: 'Linux', icon: 'siLinux' },
       { name: 'Git', icon: 'siGit' },
       { nameKey: 'showcase.items.network', icon: 'Network' },
+      { nameKey: 'showcase.items.vlan', icon: 'Layers' },
+      { nameKey: 'showcase.items.protocols', icon: 'Server' },
       { nameKey: 'showcase.items.security', icon: 'ShieldCheck' },
     ],
   },
