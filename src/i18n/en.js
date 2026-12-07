@@ -22,8 +22,8 @@ export default {
     pill: 'Innovation for the future',
     welcome: 'Welcome to my portfolio',
     roles: ['Web and mobile developer', 'Full-stack developer', 'Founder of MIRACLE DIGITALE', 'SaaS platform builder', 'Founder of DevFusion Squad'],
-    desc: 'I build fast, polished websites, platforms and mobile apps with React, Laravel and modern technologies.',
-    skills: ['React', 'Laravel', 'Node.js', 'PHP'],
+    desc: 'I build fast, polished websites, platforms and mobile apps with React, Flutter, Laravel and modern technologies.',
+    skills: ['React', 'Flutter', 'Laravel', 'Node.js', 'PHP'],
     scroll: 'Scroll',
   },
   badge: {
@@ -39,7 +39,7 @@ export default {
     lead: 'One point of contact for the design, development and visibility of your project.',
     items: [
       { icon: 'LayoutTemplate', title: 'Websites and web apps', text: 'Fast, polished interfaces, from a showcase site to a full application, built with React, Laravel or PHP.' },
-      { icon: 'Smartphone', title: 'Mobile apps', text: 'Smooth mobile apps designed for everyday use, from mockup to release.' },
+      { icon: 'Smartphone', title: 'Mobile apps', text: 'Smooth mobile apps built with Flutter and React Native, designed for everyday use, from mockup to release.' },
       { icon: 'Megaphone', title: 'Digital presence', text: 'Logos, Facebook pages and social media so shopkeepers and small businesses are visible everywhere.' },
       { icon: 'Layers', title: 'SaaS platforms', text: 'From idea to launch: design, architecture, development and ongoing evolution of products.' },
       { icon: 'Users', title: 'Training and community', text: 'Learning content and mentoring for junior developers with DevFusion Squad.' },
@@ -103,7 +103,7 @@ export default {
       { icon: 'Globe', title: 'SENUM', text: 'Participant in SENUM.' },
     ],
     groups: { front: 'Frontend', back: 'Backend', mobile: 'Mobile', data: 'Data and cloud', sys: 'Systems and networks' },
-    items: { network: 'Network administration', security: 'Cybersecurity (learning)', mobileApps: 'Mobile apps', mobileFirst: 'Mobile-first interfaces', touch: 'Touch-first experience' },
+    items: { network: 'Network administration', security: 'Cybersecurity (learning)', mobileFirst: 'Mobile-first interfaces' },
   },
   process: {
     eyebrow: 'Process',

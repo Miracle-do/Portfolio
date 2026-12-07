@@ -1,11 +1,11 @@
 import {
-  siC, siCss, siExpress, siFirebase, siGit, siHtml5, siJavascript, siLaravel, siLinux, siMysql,
+  siC, siCss, siExpress, siFirebase, siFlutter, siGit, siHtml5, siJavascript, siLaravel, siLinux, siMysql,
   siNetlify, siNodedotjs, siPhp, siPython, siReact, siSupabase, siTailwindcss, siTypescript, siVercel,
 } from 'simple-icons'
 import Icon from './Icon'
 
 const SI = {
-  siC, siCss, siExpress, siFirebase, siGit, siHtml5, siJavascript, siLaravel, siLinux, siMysql,
+  siC, siCss, siExpress, siFirebase, siFlutter, siGit, siHtml5, siJavascript, siLaravel, siLinux, siMysql,
   siNetlify, siNodedotjs, siPhp, siPython, siReact, siSupabase, siTailwindcss, siTypescript, siVercel,
 }
 

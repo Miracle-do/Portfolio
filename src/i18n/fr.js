@@ -22,8 +22,8 @@ export default {
     pill: 'Innovation pour l’avenir',
     welcome: 'Bienvenue sur mon portfolio',
     roles: ['Développeur web et mobile', 'Développeur full-stack', 'Fondateur de MIRACLE DIGITALE', 'Créateur de plateformes SaaS', 'Fondateur de DevFusion Squad'],
-    desc: 'Je conçois des sites, des plateformes et des applications mobiles rapides et soignés avec React, Laravel et les technologies modernes.',
-    skills: ['React', 'Laravel', 'Node.js', 'PHP'],
+    desc: 'Je conçois des sites, des plateformes et des applications mobiles rapides et soignés avec React, Flutter, Laravel et les technologies modernes.',
+    skills: ['React', 'Flutter', 'Laravel', 'Node.js', 'PHP'],
     scroll: 'Défiler',
   },
   badge: {
@@ -39,7 +39,7 @@ export default {
     lead: 'Un seul interlocuteur pour la conception, le développement et la visibilité de votre projet.',
     items: [
       { icon: 'LayoutTemplate', title: 'Sites et applications web', text: 'Interfaces rapides et soignées, du site vitrine à l’application complète, en React, Laravel ou PHP.' },
-      { icon: 'Smartphone', title: 'Applications mobiles', text: 'Des applications mobiles fluides et pensées pour l’usage quotidien, de la maquette à la publication.' },
+      { icon: 'Smartphone', title: 'Applications mobiles', text: 'Des applications mobiles fluides avec Flutter et React Native, pensées pour l’usage quotidien, de la maquette à la publication.' },
       { icon: 'Megaphone', title: 'Présence digitale', text: 'Logos, pages Facebook et réseaux sociaux pour que commerçants et PME soient visibles partout.' },
       { icon: 'Layers', title: 'Plateformes SaaS', text: 'De l’idée à la mise en ligne : conception, architecture, développement et évolution de produits.' },
       { icon: 'Users', title: 'Formation et communauté', text: 'Contenus pédagogiques et accompagnement de développeurs juniors avec DevFusion Squad.' },
@@ -103,7 +103,7 @@ export default {
       { icon: 'Globe', title: 'SENUM', text: 'Participation à la SENUM.' },
     ],
     groups: { front: 'Frontend', back: 'Backend', mobile: 'Mobile', data: 'Données et cloud', sys: 'Systèmes et réseaux' },
-    items: { network: 'Administration réseaux', security: 'Cybersécurité (en apprentissage)', mobileApps: 'Applications mobiles', mobileFirst: 'Interfaces mobile first', touch: 'Expérience tactile' },
+    items: { network: 'Administration réseaux', security: 'Cybersécurité (en apprentissage)', mobileFirst: 'Interfaces mobile first' },
   },
   process: {
     eyebrow: 'Méthode',
