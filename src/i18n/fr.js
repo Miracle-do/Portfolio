@@ -95,7 +95,26 @@ export default {
   showcase: {
     title: 'Portfolio',
     titleB: 'Showcase',
-    tabs: { projects: 'Projets', journey: 'Parcours', stack: 'Stack technique' },
+    tabs: { projects: 'Projets', experience: 'Expérience', journey: 'Parcours', stack: 'Stack technique' },
+    experience: [
+      {
+        org: 'ATC IB',
+        role: 'Stage de développement logiciel',
+        period: '2 mois',
+        place: 'Agence de Cotonou et usine de fabrication d’Allada',
+        bullets: [
+          'Conception et développement d’ATC BEKO, un logiciel de gestion des bons de commande : les commandes reçues à l’agence de Cotonou sont transmises à l’usine de fabrication d’Allada.',
+          'Développement en Python d’un système qui synchronise les enregistrements du fichier Excel de production d’Allada avec le logiciel de Cotonou, pour que l’agence suive la production de l’usine.',
+        ],
+      },
+      {
+        org: 'CAP FINANCES',
+        role: 'Stage de programmation',
+        period: '2 mois · 2026',
+        place: 'Institution de microfinance, Cotonou',
+        bullets: ['Stage en programmation au sein d’une institution de microfinance.'],
+      },
+    ],
     journey: [
       { icon: 'GraduationCap', title: 'ENEAM — Université d’Abomey-Calavi', text: 'Licence en administration des réseaux informatiques.' },
       { icon: 'Award', title: 'Baccalauréat', text: 'Obtenu avec la mention Bien (15/20).' },

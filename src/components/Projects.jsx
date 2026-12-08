@@ -11,6 +11,7 @@ import { useLang } from '../i18n'
 
 const TABS = [
   ['projects', 'Code'],
+  ['experience', 'Briefcase'],
   ['journey', 'Award'],
   ['stack', 'Layers'],
 ]
@@ -74,6 +75,28 @@ export default function Projects() {
                   </AnimatePresence>
                 </motion.div>
               </motion.div>
+            )}
+
+            {tab === 'experience' && (
+              <motion.ol key="experience" className="xlist" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.25 }}>
+                {t('showcase.experience').map((x) => (
+                  <li key={x.org} className="xcard">
+                    <div className="xcard__head">
+                      <div>
+                        <h3>{x.org}</h3>
+                        <p className="xcard__role">{x.role}</p>
+                      </div>
+                      <span className="xcard__period">{x.period}</span>
+                    </div>
+                    <p className="xcard__place">{x.place}</p>
+                    <ul>
+                      {x.bullets.map((b) => (
+                        <li key={b}>{b}</li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </motion.ol>
             )}
 
             {tab === 'journey' && (

@@ -95,7 +95,26 @@ export default {
   showcase: {
     title: 'Portfolio',
     titleB: 'Showcase',
-    tabs: { projects: 'Projects', journey: 'Background', stack: 'Tech stack' },
+    tabs: { projects: 'Projects', experience: 'Experience', journey: 'Background', stack: 'Tech stack' },
+    experience: [
+      {
+        org: 'ATC IB',
+        role: 'Software development internship',
+        period: '2 months',
+        place: 'Cotonou branch and Allada manufacturing plant',
+        bullets: [
+          'Designed and built ATC BEKO, a purchase-order management system: orders received at the Cotonou branch are sent to the Allada manufacturing plant.',
+          'Built a Python system that synchronises the records of the Allada production Excel file with the Cotonou software, so the branch can follow factory production.',
+        ],
+      },
+      {
+        org: 'CAP FINANCES',
+        role: 'Programming internship',
+        period: '2 months · 2026',
+        place: 'Microfinance institution, Cotonou',
+        bullets: ['Programming internship at a microfinance institution.'],
+      },
+    ],
     journey: [
       { icon: 'GraduationCap', title: 'ENEAM — University of Abomey-Calavi', text: 'Bachelor’s degree in computer network administration.' },
       { icon: 'Award', title: 'Baccalauréat', text: 'Passed with honors (15/20, “Bien”).' },
