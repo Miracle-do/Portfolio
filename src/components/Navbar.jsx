@@ -46,11 +46,11 @@ export default function Navbar() {
       <svg className="nav__edge" viewBox="0 0 100 68" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="navedge" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#3b82f6" />
-            <stop offset="0.35" stopColor="#22d3ee" />
-            <stop offset="0.5" stopColor="#2af5d3" />
-            <stop offset="0.65" stopColor="#22d3ee" />
-            <stop offset="1" stopColor="#3b82f6" />
+            <stop offset="0" stopColor="#8a7350" />
+            <stop offset="0.35" stopColor="#c9a36a" />
+            <stop offset="0.5" stopColor="#dcc08c" />
+            <stop offset="0.65" stopColor="#c9a36a" />
+            <stop offset="1" stopColor="#8a7350" />
           </linearGradient>
         </defs>
         <polyline points="0,58 33,58 38,67 62,67 67,58 100,58" fill="none" stroke="url(#navedge)" strokeWidth="2" vectorEffect="non-scaling-stroke" />

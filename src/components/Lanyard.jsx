@@ -310,7 +310,7 @@ export default function Lanyard() {
           <img src={`${import.meta.env.BASE_URL}miracle.jpg`} alt="" width="420" height="559" decoding="async" draggable="false" />
           <span className="idcard__glow" aria-hidden="true" />
           <svg className="idcard__star" viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M20 2l3 11 11-5-6 10 10 4-10 4 6 10-11-5-3 11-3-11-11 5 6-10-10-4 10-4-6-10 11 5z" fill="#b6f542" />
+            <path d="M20 2l3 11 11-5-6 10 10 4-10 4 6 10-11-5-3 11-3-11-11 5 6-10-10-4 10-4-6-10 11 5z" fill="#c9a36a" />
           </svg>
         </div>
         <div className="idcard__word" aria-hidden="true">MIRACLE</div>

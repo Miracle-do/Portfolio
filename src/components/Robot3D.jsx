@@ -2,8 +2,8 @@ import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
-const CYAN = new THREE.Color('#12e8ff')
-const PINK = new THREE.Color('#ff7a90')
+const CYAN = new THREE.Color('#d9bb83')
+const PINK = new THREE.Color('#b9b2a4')
 
 /**
  * Robot construit en Three.js (aucun fichier 3D externe) :
@@ -40,20 +40,20 @@ export default function Robot3D({ className = '', waveOnLoad = true }) {
     const key = new THREE.DirectionalLight('#ffffff', 2.1)
     key.position.set(3, 4, 6)
     scene.add(key)
-    const rimC = new THREE.PointLight('#17e6ff', 70, 14)
+    const rimC = new THREE.PointLight('#e6cf9f', 70, 14)
     rimC.position.set(-4.5, 1.5, -1.5)
     scene.add(rimC)
-    const rimB = new THREE.PointLight('#3b6cff', 60, 14)
+    const rimB = new THREE.PointLight('#9aa3b2', 60, 14)
     rimB.position.set(4.5, -1, -2)
     scene.add(rimB)
-    scene.add(new THREE.AmbientLight('#4a66b8', 0.5))
+    scene.add(new THREE.AmbientLight('#8c8f96', 0.5))
 
     // matériaux
-    const shell = new THREE.MeshPhysicalMaterial({ color: '#2b4fb8', metalness: 0.25, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.12 })
-    const shellDark = new THREE.MeshPhysicalMaterial({ color: '#16286b', metalness: 0.3, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.2 })
-    const face = new THREE.MeshPhysicalMaterial({ color: '#050b22', metalness: 0.5, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03 })
-    const glow = new THREE.MeshStandardMaterial({ color: CYAN, emissive: CYAN, emissiveIntensity: 2.4, roughness: 0.4 })
-    const heart = new THREE.MeshStandardMaterial({ color: CYAN, emissive: CYAN, emissiveIntensity: 2.6, roughness: 0.4 })
+    const shell = new THREE.MeshPhysicalMaterial({ color: '#3b3f47', metalness: 0.25, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.12 })
+    const shellDark = new THREE.MeshPhysicalMaterial({ color: '#24272d', metalness: 0.3, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.2 })
+    const face = new THREE.MeshPhysicalMaterial({ color: '#0b0c0e', metalness: 0.5, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03 })
+    const glow = new THREE.MeshStandardMaterial({ color: CYAN, emissive: CYAN, emissiveIntensity: 1.1, roughness: 0.4 })
+    const heart = new THREE.MeshStandardMaterial({ color: CYAN, emissive: CYAN, emissiveIntensity: 1.2, roughness: 0.4 })
 
     const robot = new THREE.Group()
     scene.add(robot)
