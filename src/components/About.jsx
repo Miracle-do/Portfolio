@@ -1,9 +1,10 @@
-import { lazy, Suspense, useRef } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { Download, FolderOpen } from 'lucide-react'
+import { Download, Eye, FolderOpen } from 'lucide-react'
 import Reveal from './Reveal'
 import Icon from './Icon'
 import Counter from './Counter'
+import CvModal from './CvModal'
 import { useLang } from '../i18n'
 
 const Robot3D = lazy(() => import('./Robot3D'))
@@ -12,6 +13,7 @@ const STAT_ICONS = ['Code', 'Globe', 'Rocket']
 export default function About() {
   const { t, projects } = useLang()
   const robotRef = useRef(null)
+  const [cvOpen, setCvOpen] = useState(false)
   const near = useInView(robotRef, { once: true, margin: '300px' })
   const live = projects.filter((p) => p.live).length
   const values = [projects.length, live, 2]
@@ -38,6 +40,9 @@ export default function About() {
           <p className="about__bio">{t('about.bio')}</p>
           <blockquote className="about__quote">{t('about.quote')}</blockquote>
           <div className="about__actions">
+            <button type="button" className="btn-glass" onClick={() => setCvOpen(true)}>
+              <Eye size={14} /> {t('about.cvView')}
+            </button>
             <a className="btn-glass" href={`${import.meta.env.BASE_URL}CV_LOHOUNME_Miracle_Melvyn.pdf`} download>
               <Download size={14} /> {t('about.cv')}
             </a>
@@ -65,6 +70,7 @@ export default function About() {
           </motion.div>
         ))}
       </div>
+      <CvModal open={cvOpen} onClose={() => setCvOpen(false)} />
     </section>
   )
 }

@@ -36,3 +36,7 @@ Le workflow `.github/workflows/deploy.yml` publie sur GitHub Pages à chaque pus
 ## Captures d'écran des cartes
 
 Avant le survol, chaque carte affiche une capture du site. Elles sont générées automatiquement par le workflow de déploiement (`scripts/capture.mjs`, Playwright) et enregistrées dans `public/projects/<id>.jpg`. Si un site est injoignable, la capture précédente est réutilisée ; sans capture, la carte garde son visuel par défaut. En local : `npx playwright install chromium && npm run shots`.
+
+## CV consultable sur le site
+
+Le bouton « Consulter mon CV » (section À propos) ouvre `public/cv-preview.jpg` dans une fenêtre, avec téléchargement du PDF. Après avoir remplacé `public/CV_LOHOUNME_Miracle_Melvyn.pdf`, régénère l'aperçu : `npm run cv:preview` (nécessite poppler-utils).
